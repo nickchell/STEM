@@ -95,6 +95,44 @@
     --input-text: #cffafe;
 }
 
+body.theme-circuit {
+  --bg-color: #06101e;
+  --text-color: #e0f7fa;
+  --card-bg: #0c1e35;
+  --accent-color: #00e5ff;
+  --border-color: #00838f;
+  background-color: var(--bg-color) !important;
+  color: var(--text-color) !important;
+}
+
+body.theme-circuit h1,
+body.theme-circuit h2,
+body.theme-circuit h3,
+body.theme-circuit h4,
+body.theme-circuit p,
+body.theme-circuit span,
+body.theme-circuit label,
+body.theme-circuit li,
+body.theme-circuit .card,
+body.theme-circuit .card-body {
+  color: #e0f7fa !important;
+  background-color: transparent;
+}
+
+body.theme-circuit .card {
+  background-color: #0c1e35 !important;
+  border: 1px solid #00838f !important;
+}
+
+body.theme-circuit pre,
+body.theme-circuit code {
+  background-color: #030912 !important;
+  color: #64ffda !important;
+  border: 1px solid #00838f;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
 /* ====================================================
    GLOBAL LAYOUT & ANIMATIONS
    ==================================================== */
@@ -115,36 +153,21 @@ body {
     transition: all 0.45s ease;
 }
 
-.theme-bar {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 28px;
+.theme-dropdown {
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background-color: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
 }
 
-.theme-pill {
-    background: var(--card-bg);
-    color: var(--text-dark);
-    border: 2px solid var(--border-color);
-    padding: 9px 16px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    backdrop-filter: blur(8px);
-    transition: all 0.25s ease;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-}
-
-.theme-pill:hover, .theme-pill.active {
-    background: var(--primary);
-    color: #ffffff;
-    border-color: var(--primary);
-    transform: translateY(-2px);
-    box-shadow: var(--glow);
+.theme-dropdown option {
+  background-color: #1e293b;
+  color: #ffffff;
 }
 
 .card {
