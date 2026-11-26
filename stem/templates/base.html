@@ -13,13 +13,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
   </head>
   <body class="theme-ocean">
-    <!-- Theme Switcher Navigation Bar -->
-    <div class="theme-bar" style="display: flex; justify-content: center; gap: 10px; margin-top: 15px;">
-        <button class="theme-pill" onclick="setTheme('theme-ocean')">🌊 Ethereal Ocean</button>
-        <button class="theme-pill" onclick="setTheme('theme-pink')">🎀 Bubble Pink</button>
-        <button class="theme-pill" onclick="setTheme('theme-spongebob')">🍍 Bikini Bottom</button>
-        <button class="theme-pill" onclick="setTheme('theme-circuit')">⚡ Cyber Circuit</button>
-    </div>
+
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
       <div class="container">
         <a class="navbar-brand fw-semibold" href="{{ url_for('dashboard.home') }}">S.T.E.M.</a>
@@ -54,6 +48,19 @@
                 <a class="btn btn-light btn-sm" href="{{ url_for('auth.register') }}">Register</a>
               </li>
             {% endif %}
+            <li class="nav-item">
+          <select
+            id="themeSelector"
+            class="theme-dropdown"
+            onchange="setTheme(this.value)"
+            aria-label="Select Theme"
+          >
+            <option value="theme-ocean">🌊 Ethereal Ocean</option>
+            <option value="theme-pink">🌸 Bubble Pink</option>
+            <option value="theme-spongebob">🍍 Bikini Bottom</option>
+            <option value="theme-circuit">⚡ Cyber Circuit</option>
+          </select>
+        </li>
           </ul>
         </div>
       </div>
@@ -83,10 +90,14 @@
     function setTheme(themeName) {
         document.body.className = themeName;
         localStorage.setItem('stem_theme', themeName);
-    }
-    window.onload = function() {
+        const selector = document.getElementById('themeSelector');
+        if (selector) selector.value = themeName;
+      }
+
+      window.onload = function () {
         const savedTheme = localStorage.getItem('stem_theme') || 'theme-ocean';
-        document.body.className = savedTheme;
-    }
+        setTheme(savedTheme);
+      };
 </script>
 </html>
+
