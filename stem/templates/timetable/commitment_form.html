@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %} - {{ "Edit Commitment" if commitment else "New Commitment" }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h3 mb-0">{{ "Edit Commitment" if commitment else "Add Commitment" }}</h1>
+      <a href="{{ url_for('timetable.index') }}" class="btn btn-sm btn-outline-secondary">Back</a>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <form method="post" novalidate>
+          {{ form.hidden_tag() }}
+
+          <div class="mb-3">
+            {{ form.title.label(class="form-label") }}
+            {{ form.title(class="form-control") }}
+            {% for err in form.title.errors %}
+              <div class="text-danger small mt-1">{{ err }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="mb-3">
+            {{ form.category.label(class="form-label") }}
+            {{ form.category(class="form-select") }}
+            {% for err in form.category.errors %}
+              <div class="text-danger small mt-1">{{ err }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="form-check mb-3">
+            {{ form.is_recurring(class="form-check-input", id="is_recurring") }}
+            {{ form.is_recurring.label(class="form-check-label") }}
+          </div>
+
+          <div class="mb-3" id="day-of-week-group">
+            {{ form.day_of_week.label(class="form-label") }}
+            {{ form.day_of_week(class="form-select") }}
+            {% for err in form.day_of_week.errors %}
+              <div class="text-danger small mt-1">{{ err }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="mb-3" id="specific-date-group">
+            {{ form.specific_date.label(class="form-label") }}
+            {{ form.specific_date(class="form-control", placeholder="DD/MM/YYYY") }}
+            {% for err in form.specific_date.errors %}
+              <div class="text-danger small mt-1">{{ err }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              {{ form.start_time.label(class="form-label") }}
+              {{ form.start_time(class="form-control", type="time") }}
+              {% for err in form.start_time.errors %}
+                <div class="text-danger small mt-1">{{ err }}</div>
+              {% endfor %}
+            </div>
+            <div class="col-md-6 mb-3">
+              {{ form.end_time.label(class="form-label") }}
+              {{ form.end_time(class="form-control", type="time") }}
+              {% for err in form.end_time.errors %}
+                <div class="text-danger small mt-1">{{ err }}</div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="mb-4">
+            {{ form.flexibility.label(class="form-label") }}
+            {{ form.flexibility(class="form-select") }}
+            {% for err in form.flexibility.errors %}
+              <div class="text-danger small mt-1">{{ err }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="d-flex gap-2">
+            {{ form.submit(class="btn btn-primary") }}
+            <a href="{{ url_for('timetable.index') }}" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const toggle = document.getElementById("is_recurring");
+    const dayGroup = document.getElementById("day-of-week-group");
+    const dateGroup = document.getElementById("specific-date-group");
+    if (!toggle || !dayGroup || !dateGroup) return;
+
+    function syncFields() {
+      if (toggle.checked) {
+        dayGroup.style.display = "";
+        dateGroup.style.display = "none";
+      } else {
+        dayGroup.style.display = "none";
+        dateGroup.style.display = "";
+      }
+    }
+
+    toggle.addEventListener("change", syncFields);
+    syncFields();
+  })();
+</script>
+{% endblock %}

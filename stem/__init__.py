@@ -44,11 +44,13 @@ def create_app(config_class=None):
     from stem.blueprints.assessments import assessments_bp
     from stem.blueprints.courses import courses_bp
     from stem.blueprints.dashboard import dashboard_bp
+    from stem.blueprints.timetable import timetable_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(assessments_bp)
     app.register_blueprint(courses_bp)
     app.register_blueprint(dashboard_bp)
+    app.register_blueprint(timetable_bp)
 
     return app
 
